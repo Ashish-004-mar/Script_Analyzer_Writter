@@ -1,0 +1,27 @@
+# Python environments and generated files
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+/htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Local credentials and model diagnostics
+.env
+.env.*
+!.env.example
+/.streamlit/secrets.toml
+/check_models.py
+
+# Editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini

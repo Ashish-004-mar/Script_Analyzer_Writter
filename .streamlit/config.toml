@@ -1,0 +1,65 @@
+# Aetheria Studio — based on Streamlit's shadcn theme.
+[theme]
+base = "light"
+primaryColor = "#157763"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8F7"
+textColor = "#202A28"
+linkColor = "#157763"
+borderColor = "#DFE6E2"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "12px"
+buttonRadius = "8px"
+font = "sans-serif"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["40px", "28px", "21px", "18px", "16px", "14px"]
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+greenColor = "#157763"
+greenBackgroundColor = "#E9F5EF"
+greenTextColor = "#12614F"
+grayColor = "#66756F"
+dataframeHeaderBackgroundColor = "#F0F5F2"
+dataframeBorderColor = "#DFE6E2"
+
+[theme.sidebar]
+backgroundColor = "#192C29"
+secondaryBackgroundColor = "#243D38"
+textColor = "#F0F6F3"
+borderColor = "#3C554F"
+primaryColor = "#A8E2CD"
+linkColor = "#A8E2CD"
+greenColor = "#A8E2CD"
+greenTextColor = "#D0F5E5"
+greenBackgroundColor = "#284D40"
+
+[theme.light]
+primaryColor = "#157763"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8F7"
+textColor = "#202A28"
+borderColor = "#DFE6E2"
+
+[theme.dark]
+primaryColor = "#157763"
+backgroundColor = "#15211E"
+secondaryBackgroundColor = "#1F302A"
+textColor = "#EEF4F0"
+borderColor = "#3D5148"
+linkColor = "#A8E2CD"
+greenTextColor = "#C4EEDD"
+greenBackgroundColor = "#284D40"
+grayColor = "#A9B9B0"
+grayTextColor = "#CAD7D0"
+grayBackgroundColor = "#2A3832"
+dataframeHeaderBackgroundColor = "#243D33"
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
