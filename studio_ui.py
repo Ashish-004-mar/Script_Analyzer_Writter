@@ -31,14 +31,77 @@ def apply_appearance(theme):
         padding-left: clamp(1rem, 3vw, 3rem);
         padding-right: clamp(1rem, 3vw, 3rem);
     }
+    .st-key-studio_workspace { container-type: inline-size; }
+    .st-key-studio_workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        min-width: 0;
+    }
+    @container (width < 54rem) {
+        .st-key-studio_workspace [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {
+            flex-direction: column;
+        }
+        .st-key-studio_workspace [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+            flex: 0 1 auto;
+            width: 100%;
+        }
+    }
+    :is([data-testid="stMain"], [data-testid="stSidebar"]) :is(
+        [data-testid="stElementContainer"], [data-testid="stMarkdownContainer"],
+        [data-testid="stFileUploaderFileData"]
+    ) {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    [data-testid="stMain"] :is(img, video, iframe) { max-width: 100%; }
+    [data-testid="stMain"] :is([data-testid="stMarkdownContainer"] table, pre) {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] table { display: block; }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(th, td) {
+        min-width: 7rem;
+        overflow-wrap: anywhere;
+    }
+    .st-key-story_reading { max-width: 57.5rem; }
+    [data-testid="stFileUploaderDropzone"] {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+    [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderDropzoneInstructions"] {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    @media (width < 40rem) {
+        [data-testid="stMainBlockContainer"] { padding-inline: .75rem; }
+        .st-key-studio_intro [data-testid="stHorizontalBlock"] { justify-content: flex-start; }
+        .st-key-studio_export_actions [data-testid="stHorizontalBlock"] {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .st-key-studio_export_actions :is(
+            [data-testid="stElementContainer"], button, [data-testid="stDownloadButton"] a
+        ) { width: 100%; }
+    }
+    @media (pointer: coarse), (width < 48rem) {
+        :is([data-testid="stMain"], [data-testid="stSidebar"], [data-testid="stHeader"])
+        :is(button, summary, [data-testid="stPageLink"] a,
+            [data-testid="stDownloadButton"] a, [data-baseweb="select"] > div,
+            [data-baseweb="input"]) { min-height: 44px; }
+        :is([data-testid="stSidebarHeader"], [data-testid="stHeader"]) button { min-width: 44px; }
+        [data-testid="stMain"] [data-testid="stSlider"] [role="slider"]::before {
+            content: "";
+            position: absolute;
+            inset: -13px;
+        }
+    }
     [data-testid="stSidebarContent"] { position: relative; }
     [data-testid="stSidebarHeader"] {
         position: absolute; inset: 0.55rem 0.65rem auto auto;
-        height: 2rem; min-height: 0; padding: 0; margin: 0; z-index: 2;
+        min-height: 0; padding: 0; margin: 0; z-index: 2;
     }
     [data-testid="stSidebarUserContent"] { padding-top: 0.55rem !important; }
     [data-testid="stSidebar"] .st-key-sidebar_brand h3 {
-        padding: 0 2.5rem 0 0; margin: 0; line-height: 2rem;
+        padding: 0 3rem 0 0; margin: 0; line-height: 2rem;
         font-family: Inter, "Segoe UI", system-ui, sans-serif;
         font-size: 1.45rem; font-weight: 750; letter-spacing: .115em;
         color: #f8fffc;

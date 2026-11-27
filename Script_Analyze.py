@@ -79,24 +79,25 @@ render_header(
     example=load_example, example_key="analysis_example",
 )
 
-source_col, controls_col = st.columns([2.35, 1], gap="medium")
-with source_col:
-    script_content = input_panel(
-        "Source script", "Paste the chapter or scene you want to localize.",
-        key="analysis_script", required=True, height=248,
-    )
-with controls_col:
-    with st.container(border=True, key="analysis_settings", gap="small"):
-        st.subheader("Localization", anchor=False)
-        st.caption("Map characters, places, and story terms to an Indian setting.")
-        reference_content = input_panel(
-            "Reference glossary", "Add existing names and translations for consistency.",
-            key="analysis_reference", height=112,
+with st.container(key="studio_workspace"):
+    source_col, controls_col = st.columns([2.35, 1], gap="medium")
+    with source_col:
+        script_content = input_panel(
+            "Source script", "Paste the chapter or scene you want to localize.",
+            key="analysis_script", required=True, height=248,
         )
-        analyze = st.button(
-            "Analyze script", type="primary", icon=":material/auto_awesome:",
-            width="stretch", key="analyze_script",
-        )
+    with controls_col:
+        with st.container(border=True, key="analysis_settings", gap="small"):
+            st.subheader("Localization", anchor=False)
+            st.caption("Map characters, places, and story terms to an Indian setting.")
+            reference_content = input_panel(
+                "Reference glossary", "Add existing names and translations for consistency.",
+                key="analysis_reference", height=112,
+            )
+            analyze = st.button(
+                "Analyze script", type="primary", icon=":material/auto_awesome:",
+                width="stretch", key="analyze_script",
+            )
 
 if analyze:
     if not script_content:
@@ -145,7 +146,7 @@ if st.session_state.analysis_result:
         st.subheader("Export your glossary", anchor=False)
         st.caption("A clean list of original and localized names, ready to reuse as a reference.")
         download_text = clean_table_for_download(result)
-        with st.container(horizontal=True):
+        with st.container(horizontal=True, key="studio_export_actions", gap="small"):
             st.download_button("Download Markdown", data=download_text,
                                file_name="Aetheria_Localization_Matrix.md", mime="text/markdown",
                                icon=":material/download:")

@@ -206,34 +206,35 @@ render_header(
     example=load_example, example_key="writing_example",
 )
 
-source_col, controls_col = st.columns([2.35, 1], gap="medium")
-with source_col:
-    final_script_content = input_panel(
-        "Source script", "Paste a scene, chapter, or dialogue.",
-        key="writing_script", required=True, height=248,
-    )
+with st.container(key="studio_workspace"):
+    source_col, controls_col = st.columns([2.35, 1], gap="medium")
+    with source_col:
+        final_script_content = input_panel(
+            "Source script", "Paste a scene, chapter, or dialogue.",
+            key="writing_script", required=True, height=248,
+        )
 
-with controls_col:
-    with st.container(border=True, key="writing_settings", gap="small"):
-        st.subheader("Narration settings", anchor=False)
-        language_style = st.selectbox(
-            "Language",
-            ("Pure Hindi (Devanagari Only)", "Roman Hinglish", "Hybrid (Hindi + English Words)"),
-            key="writing_language",
-        )
-        expansion_amount = st.slider(
-            "Additional words", min_value=100, max_value=2000, step=100,
-            key="writing_expansion",
-            help="An approximate target for added detail, atmosphere, and dialogue.",
-        )
-        final_char_content = input_panel(
-            "Character notes", "Add names and details to carry into the narration.",
-            key="writing_reference", height=112,
-        )
-        generate = st.button(
-            "Generate narration", type="primary", icon=":material/auto_awesome:",
-            key="generate_narration", width="stretch",
-        )
+    with controls_col:
+        with st.container(border=True, key="writing_settings", gap="small"):
+            st.subheader("Narration settings", anchor=False)
+            language_style = st.selectbox(
+                "Language",
+                ("Pure Hindi (Devanagari Only)", "Roman Hinglish", "Hybrid (Hindi + English Words)"),
+                key="writing_language",
+            )
+            expansion_amount = st.slider(
+                "Additional words", min_value=100, max_value=2000, step=100,
+                key="writing_expansion",
+                help="An approximate target for added detail, atmosphere, and dialogue.",
+            )
+            final_char_content = input_panel(
+                "Character notes", "Add names and details to carry into the narration.",
+                key="writing_reference", height=112,
+            )
+            generate = st.button(
+                "Generate narration", type="primary", icon=":material/auto_awesome:",
+                key="generate_narration", width="stretch",
+            )
 
 if generate:
     if not final_script_content.strip():
@@ -296,11 +297,11 @@ if st.session_state.story_result:
         if result_language:
             detail += f" · {result_language}"
         st.caption(detail)
-        with st.container(key="story_reading", width=920):
+        with st.container(key="story_reading"):
             st.markdown(story)
         st.markdown("#### Export your narration")
         st.caption("Review the draft, then download a copy to share or refine.")
-        with st.container(horizontal=True):
+        with st.container(horizontal=True, key="studio_export_actions", gap="small"):
             st.download_button(
                 "Download Markdown",
                 data=story,
