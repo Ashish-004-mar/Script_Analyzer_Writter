@@ -4,4 +4,4 @@ python-docx==1.2.0
 
 # The hosting runtime needs the self-contained lxml wheel for Word imports.
 --only-binary=lxml
-lxml==6.2.0
+lxml==6.1.3
